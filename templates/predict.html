@@ -1,0 +1,585 @@
+{% extends "base.html" %}
+
+{% block title %}Predict Car Price | CarPredict{% endblock %}
+
+{% block content %}
+
+<div class="prediction-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+
+        <div>
+
+            <span class="page-label">
+                <i class="bi bi-cpu-fill"></i>
+                MACHINE LEARNING
+            </span>
+
+            <h1>
+                Car Price Prediction
+            </h1>
+
+            <p>
+                Enter your car details to estimate its selling price.
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="btn btn-back"
+        >
+            <i class="bi bi-arrow-left"></i>
+            Dashboard
+        </a>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Prediction Form -->
+
+        <div class="col-12 col-lg-8">
+
+            <div class="prediction-form-card">
+
+                <div class="form-card-header">
+
+                    <div class="form-header-icon">
+
+                        <i class="bi bi-car-front-fill"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Enter Car Details
+                        </h2>
+
+                        <p>
+                            Provide accurate information for a better estimate.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for('predict') }}"
+                    id="predictionForm"
+                >
+
+                    <div class="row g-4">
+
+                        <!-- Manufacturing Year -->
+
+                        <div class="col-12 col-md-6">
+
+                            <label
+                                for="year"
+                                class="form-label"
+                            >
+
+                                <i class="bi bi-calendar3"></i>
+
+                                Manufacturing Year
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="year"
+                                name="year"
+                                class="form-control prediction-input"
+                                placeholder="Example: 2018"
+                                min="1990"
+                                max="2026"
+                                required
+                            >
+
+                            <small class="input-help">
+                                Year the car was manufactured
+                            </small>
+
+                        </div>
+
+
+                        <!-- Present Price -->
+
+                        <div class="col-12 col-md-6">
+
+                            <label
+                                for="present_price"
+                                class="form-label"
+                            >
+
+                                <i class="bi bi-currency-rupee"></i>
+
+                                Present Price
+
+                            </label>
+
+                            <div class="input-with-unit">
+
+                                <span>₹</span>
+
+                                <input
+                                    type="number"
+                                    id="present_price"
+                                    name="present_price"
+                                    class="form-control prediction-input"
+                                    placeholder="Example: 8.5"
+                                    step="0.01"
+                                    min="0"
+                                    required
+                                >
+
+                                <small>
+                                    Lakh
+                                </small>
+
+                            </div>
+
+                            <small class="input-help">
+                                Current showroom price in lakhs
+                            </small>
+
+                        </div>
+
+
+                        <!-- Kilometers Driven -->
+
+                        <div class="col-12 col-md-6">
+
+                            <label
+                                for="kms_driven"
+                                class="form-label"
+                            >
+
+                                <i class="bi bi-speedometer2"></i>
+
+                                Kilometers Driven
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="kms_driven"
+                                name="kms_driven"
+                                class="form-control prediction-input"
+                                placeholder="Example: 25000"
+                                min="0"
+                                required
+                            >
+
+                            <small class="input-help">
+                                Total kilometers driven
+                            </small>
+
+                        </div>
+
+
+                        <!-- Fuel Type -->
+
+                        <div class="col-12 col-md-6">
+
+                            <label
+                                for="fuel_type"
+                                class="form-label"
+                            >
+
+                                <i class="bi bi-fuel-pump-fill"></i>
+
+                                Fuel Type
+
+                            </label>
+
+                            <select
+                                id="fuel_type"
+                                name="fuel_type"
+                                class="form-select prediction-input"
+                                required
+                            >
+
+                                <option value="" selected disabled>
+                                    Select fuel type
+                                </option>
+
+                                <option value="Petrol">
+                                    Petrol
+                                </option>
+
+                                <option value="Diesel">
+                                    Diesel
+                                </option>
+
+                                <option value="CNG">
+                                    CNG
+                                </option>
+
+                            </select>
+
+                            <small class="input-help">
+                                Select the vehicle's fuel type
+                            </small>
+
+                        </div>
+
+
+                        <!-- Seller Type -->
+
+                        <div class="col-12 col-md-6">
+
+                            <label
+                                for="seller_type"
+                                class="form-label"
+                            >
+
+                                <i class="bi bi-shop"></i>
+
+                                Seller Type
+
+                            </label>
+
+                            <select
+                                id="seller_type"
+                                name="seller_type"
+                                class="form-select prediction-input"
+                                required
+                            >
+
+                                <option value="" selected disabled>
+                                    Select seller type
+                                </option>
+
+                                <option value="Dealer">
+                                    Dealer
+                                </option>
+
+                                <option value="Individual">
+                                    Individual
+                                </option>
+
+                            </select>
+
+                            <small class="input-help">
+                                Who is selling the car?
+                            </small>
+
+                        </div>
+
+
+                        <!-- Transmission -->
+
+                        <div class="col-12 col-md-6">
+
+                            <label
+                                for="transmission"
+                                class="form-label"
+                            >
+
+                                <i class="bi bi-gear-fill"></i>
+
+                                Transmission
+
+                            </label>
+
+                            <select
+                                id="transmission"
+                                name="transmission"
+                                class="form-select prediction-input"
+                                required
+                            >
+
+                                <option value="" selected disabled>
+                                    Select transmission
+                                </option>
+
+                                <option value="Manual">
+                                    Manual
+                                </option>
+
+                                <option value="Automatic">
+                                    Automatic
+                                </option>
+
+                            </select>
+
+                            <small class="input-help">
+                                Select the transmission type
+                            </small>
+
+                        </div>
+
+
+                        <!-- Previous Owners -->
+
+                        <div class="col-12 col-md-6">
+
+                            <label
+                                for="owner"
+                                class="form-label"
+                            >
+
+                                <i class="bi bi-people-fill"></i>
+
+                                Previous Owners
+
+                            </label>
+
+                            <select
+                                id="owner"
+                                name="owner"
+                                class="form-select prediction-input"
+                                required
+                            >
+
+                                <option value="" selected disabled>
+                                    Select number of owners
+                                </option>
+
+                                <option value="0">
+                                    0 - First Owner
+                                </option>
+
+                                <option value="1">
+                                    1 - Second Owner
+                                </option>
+
+                                <option value="2">
+                                    2 - Third Owner
+                                </option>
+
+                                <option value="3">
+                                    3 - Fourth Owner
+                                </option>
+
+                            </select>
+
+                            <small class="input-help">
+                                Number of previous owners
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Form Buttons -->
+
+                    <div class="prediction-form-actions">
+
+                        <button
+                            type="reset"
+                            class="btn btn-reset"
+                        >
+
+                            <i class="bi bi-arrow-counterclockwise"></i>
+
+                            Clear
+
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            class="btn predict-submit-btn"
+                            id="predictButton"
+                        >
+
+                            <i class="bi bi-stars"></i>
+
+                            Predict Car Price
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- Information Card -->
+
+        <div class="col-12 col-lg-4">
+
+            <div class="prediction-info-card">
+
+                <div class="info-card-icon">
+
+                    <i class="bi bi-robot"></i>
+
+                </div>
+
+                <span class="info-label">
+                    AI POWERED
+                </span>
+
+                <h3>
+                    How It Works
+                </h3>
+
+                <p>
+                    Our Machine Learning model analyzes the
+                    information you provide and estimates the
+                    car's selling price.
+                </p>
+
+
+                <div class="info-step">
+
+                    <div class="step-number">
+                        1
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Enter Details
+                        </strong>
+
+                        <small>
+                            Provide your car information.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-step">
+
+                    <div class="step-number">
+                        2
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Analyze Data
+                        </strong>
+
+                        <small>
+                            The ML model processes your inputs.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-step">
+
+                    <div class="step-number">
+                        3
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Get Estimate
+                        </strong>
+
+                        <small>
+                            Receive an estimated selling price.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Prediction Result -->
+
+    {% if prediction is not none %}
+
+    <div class="prediction-result-card">
+
+        <div class="result-icon">
+
+            <i class="bi bi-check-lg"></i>
+
+        </div>
+
+        <div class="result-content">
+
+            <span>
+                ESTIMATED SELLING PRICE
+            </span>
+
+            <h2>
+                ₹ {{ "%.2f"|format(prediction) }} Lakhs
+            </h2>
+
+            <p>
+                This is an estimated value generated by the
+                Machine Learning model.
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('predict') }}"
+            class="btn result-again-btn"
+        >
+
+            <i class="bi bi-arrow-repeat"></i>
+
+            New Prediction
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("predictionForm");
+
+    const button = document.getElementById("predictButton");
+
+    if (form && button) {
+
+        form.addEventListener("submit", function () {
+
+            button.disabled = true;
+
+            button.innerHTML =
+                '<span class="spinner-border spinner-border-sm me-2"></span>' +
+                'Predicting...';
+
+        });
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

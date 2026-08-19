@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+
+{% block title %}Register | CarPredict{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="auth-container register-container">
+
+        <!-- Left Side -->
+
+        <div class="auth-info">
+
+            <div class="auth-car-icon">
+                <i class="bi bi-person-plus-fill"></i>
+            </div>
+
+            <h1>
+                Join
+                <span>CarPredict</span>
+            </h1>
+
+            <p>
+                Create your account and start predicting
+                car prices with Machine Learning.
+            </p>
+
+            <div class="auth-features">
+
+                <div>
+                    <i class="bi bi-person-check-fill"></i>
+                    <span>Personal user account</span>
+                </div>
+
+                <div>
+                    <i class="bi bi-clock-history"></i>
+                    <span>Access your predictions</span>
+                </div>
+
+                <div>
+                    <i class="bi bi-moon-stars-fill"></i>
+                    <span>Light and dark mode</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Registration Card -->
+
+        <div class="auth-card">
+
+            <div class="auth-card-header">
+
+                <div class="mobile-auth-icon">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+
+                <h2>Create Account</h2>
+
+                <p>
+                    Register your CarPredict account
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('register') }}"
+                class="auth-form"
+            >
+
+                <!-- Full Name -->
+
+                <div class="form-group">
+
+                    <label for="name">
+
+                        <i class="bi bi-person"></i>
+
+                        Full Name
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-person-fill input-icon"></i>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            class="form-control custom-input"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        <i class="bi bi-envelope"></i>
+
+                        Email Address
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-envelope-fill input-icon"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-control custom-input"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Username -->
+
+                <div class="form-group">
+
+                    <label for="username">
+
+                        <i class="bi bi-at"></i>
+
+                        Username
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-person-badge-fill input-icon"></i>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            class="form-control custom-input"
+                            placeholder="Choose a username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label for="password">
+
+                        <i class="bi bi-lock"></i>
+
+                        Password
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-lock-fill input-icon"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control custom-input password-input"
+                            placeholder="Minimum 6 characters"
+                            autocomplete="new-password"
+                            minlength="6"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('password', 'passwordIcon')"
+                            aria-label="Show password"
+                        >
+
+                            <i
+                                class="bi bi-eye"
+                                id="passwordIcon"
+                            ></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Confirm Password -->
+
+                <div class="form-group">
+
+                    <label for="confirm_password">
+
+                        <i class="bi bi-shield-lock"></i>
+
+                        Confirm Password
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="bi bi-shield-lock-fill input-icon"></i>
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            class="form-control custom-input password-input"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            minlength="6"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('confirm_password', 'confirmPasswordIcon')"
+                            aria-label="Show password"
+                        >
+
+                            <i
+                                class="bi bi-eye"
+                                id="confirmPasswordIcon"
+                            ></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Register Button -->
+
+                <button
+                    type="submit"
+                    class="btn auth-submit-btn"
+                >
+
+                    <span>Create Account</span>
+
+                    <i class="bi bi-person-plus-fill"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- Login -->
+
+            <div class="auth-footer">
+
+                <span>
+                    Already have an account?
+                </span>
+
+                <a href="{{ url_for('login') }}">
+                    Login here
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+function togglePassword(inputId, iconId) {
+
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        icon.classList.remove("bi-eye");
+
+        icon.classList.add("bi-eye-slash");
+
+    } else {
+
+        input.type = "password";
+
+        icon.classList.remove("bi-eye-slash");
+
+        icon.classList.add("bi-eye");
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

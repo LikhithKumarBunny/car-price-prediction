@@ -1,0 +1,6 @@
+__pycache__/
+.vscode/
+database.db
+database_backup.db
+encoder.pkl
+model.pkl

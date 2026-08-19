@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | CarPredict{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <!-- Page Header -->
+
+    <div class="page-header">
+
+        <div>
+
+            <span class="page-label">
+                <i class="bi bi-person-circle"></i>
+                ACCOUNT
+            </span>
+
+            <h1>
+                My Profile
+            </h1>
+
+            <p>
+                View your CarPredict account information.
+            </p>
+
+        </div>
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="btn btn-back"
+        >
+
+            <i class="bi bi-arrow-left"></i>
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Profile Card -->
+
+        <div class="col-12 col-lg-5">
+
+            <div class="profile-card">
+
+                <div class="profile-cover"></div>
+
+                <div class="profile-main">
+
+                    <!-- Avatar -->
+
+                    <div class="profile-avatar">
+
+                        {{ user["name"][0]|upper }}
+
+                    </div>
+
+
+                    <h2>
+                        {{ user["name"] }}
+                    </h2>
+
+                    <p class="profile-username">
+                        @{{ user["username"] }}
+                    </p>
+
+                    <span class="account-badge">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Active Account
+
+                    </span>
+
+
+                    <!-- Statistics -->
+
+                    <div class="profile-stat">
+
+                        <div>
+
+                            <i class="bi bi-graph-up-arrow"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                {{ total_predictions }}
+                            </strong>
+
+                            <span>
+                                Total Predictions
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Account Details -->
+
+        <div class="col-12 col-lg-7">
+
+            <div class="profile-details-card">
+
+                <div class="profile-card-header">
+
+                    <div>
+
+                        <span>
+                            ACCOUNT INFORMATION
+                        </span>
+
+                        <h3>
+                            Personal Details
+                        </h3>
+
+                    </div>
+
+                    <div class="profile-header-icon">
+
+                        <i class="bi bi-person-vcard-fill"></i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Name -->
+
+                <div class="profile-detail-row">
+
+                    <div class="detail-icon">
+
+                        <i class="bi bi-person-fill"></i>
+
+                    </div>
+
+                    <div class="detail-content">
+
+                        <span>
+                            Full Name
+                        </span>
+
+                        <strong>
+                            {{ user["name"] }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="profile-detail-row">
+
+                    <div class="detail-icon">
+
+                        <i class="bi bi-envelope-fill"></i>
+
+                    </div>
+
+                    <div class="detail-content">
+
+                        <span>
+                            Email Address
+                        </span>
+
+                        <strong>
+                            {{ user["email"] }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Username -->
+
+                <div class="profile-detail-row">
+
+                    <div class="detail-icon">
+
+                        <i class="bi bi-at"></i>
+
+                    </div>
+
+                    <div class="detail-content">
+
+                        <span>
+                            Username
+                        </span>
+
+                        <strong>
+                            {{ user["username"] }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Account Created -->
+
+                <div class="profile-detail-row">
+
+                    <div class="detail-icon">
+
+                        <i class="bi bi-calendar-check-fill"></i>
+
+                    </div>
+
+                    <div class="detail-content">
+
+                        <span>
+                            Account Created
+                        </span>
+
+                        <strong>
+                            {{ user["created_at"] }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Security -->
+
+                <div class="security-box">
+
+                    <div class="security-icon">
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Account Security
+                        </strong>
+
+                        <p>
+                            Your password is securely stored using
+                            password hashing.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Account Actions -->
+
+    <div class="profile-actions-card">
+
+        <div>
+
+            <span>
+                ACCOUNT ACTIONS
+            </span>
+
+            <h3>
+                Manage Your Account
+            </h3>
+
+        </div>
+
+        <div class="profile-action-buttons">
+
+            <a
+                href="{{ url_for('history') }}"
+                class="btn profile-history-btn"
+            >
+
+                <i class="bi bi-clock-history"></i>
+
+                Prediction History
+
+            </a>
+
+            <a
+                href="{{ url_for('logout') }}"
+                class="btn profile-logout-btn"
+            >
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

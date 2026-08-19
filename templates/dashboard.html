@@ -1,0 +1,466 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CarPredict{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <!-- Welcome Header -->
+    <div class="dashboard-header">
+
+        <div>
+            <span class="dashboard-label">
+                CAR PRICE PREDICTION
+            </span>
+
+            <h1>
+                Welcome back, {{ user["name"] }} 👋
+            </h1>
+
+            <p>
+                Predict car prices quickly using our Machine Learning model.
+            </p>
+        </div>
+
+        <a
+            href="{{ url_for('predict') }}"
+            class="btn dashboard-predict-btn"
+        >
+            <i class="bi bi-plus-circle-fill"></i>
+            New Prediction
+        </a>
+
+    </div>
+
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 dashboard-stats">
+
+        <!-- Total Predictions -->
+        <div class="col-12 col-md-6 col-xl-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon stat-icon-blue">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <span>
+                        Total Predictions
+                    </span>
+
+                    <h2>
+                        {{ total_predictions }}
+                    </h2>
+
+                    <small>
+                        Predictions made by you
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Latest Price -->
+        <div class="col-12 col-md-6 col-xl-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon stat-icon-green">
+                    <i class="bi bi-currency-rupee"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <span>
+                        Latest Prediction
+                    </span>
+
+                    {% if latest_prediction %}
+
+                    <h2>
+                        ₹ {{ "%.2f"|format(latest_prediction["predicted_price"]) }}
+                        L
+                    </h2>
+
+                    <small>
+                        Latest estimated selling price
+                    </small>
+
+                    {% else %}
+
+                    <h2>
+                        —
+                    </h2>
+
+                    <small>
+                        No prediction yet
+                    </small>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Account -->
+        <div class="col-12 col-md-12 col-xl-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon stat-icon-purple">
+                    <i class="bi bi-person-check-fill"></i>
+                </div>
+
+                <div class="stat-content">
+
+                    <span>
+                        Account Status
+                    </span>
+
+                    <h2>
+                        Active
+                    </h2>
+
+                    <small>
+                        Your account is protected
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main Dashboard Grid -->
+
+    <div class="row g-4 mt-1">
+
+        <!-- Prediction CTA -->
+
+        <div class="col-12 col-lg-7">
+
+            <div class="prediction-cta">
+
+                <div class="cta-content">
+
+                    <span class="cta-badge">
+                        <i class="bi bi-stars"></i>
+                        MACHINE LEARNING
+                    </span>
+
+                    <h2>
+                        Estimate Your Car's Value
+                    </h2>
+
+                    <p>
+                        Enter your car's details and our trained
+                        Machine Learning model will estimate its
+                        selling price in seconds.
+                    </p>
+
+                    <a
+                        href="{{ url_for('predict') }}"
+                        class="btn cta-btn"
+                    >
+                        Predict Car Price
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="cta-car-icon">
+                    <i class="bi bi-car-front-fill"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Quick Actions -->
+
+        <div class="col-12 col-lg-5">
+
+            <div class="quick-card">
+
+                <div class="section-title">
+
+                    <div>
+
+                        <span>
+                            QUICK ACTIONS
+                        </span>
+
+                        <h3>
+                            Manage Account
+                        </h3>
+
+                    </div>
+
+                    <i class="bi bi-lightning-charge-fill"></i>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+                    <a
+                        href="{{ url_for('predict') }}"
+                        class="quick-action"
+                    >
+
+                        <div class="quick-action-icon">
+                            <i class="bi bi-calculator-fill"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                New Prediction
+                            </strong>
+
+                            <small>
+                                Estimate car price
+                            </small>
+                        </div>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('history') }}"
+                        class="quick-action"
+                    >
+
+                        <div class="quick-action-icon history-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Prediction History
+                            </strong>
+
+                            <small>
+                                View previous predictions
+                            </small>
+                        </div>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('profile') }}"
+                        class="quick-action"
+                    >
+
+                        <div class="quick-action-icon profile-icon">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <div>
+                            <strong>
+                                My Profile
+                            </strong>
+
+                            <small>
+                                Manage your account
+                            </small>
+                        </div>
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Recent Predictions -->
+
+    <div class="recent-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span>
+                    ACTIVITY
+                </span>
+
+                <h2>
+                    Recent Predictions
+                </h2>
+
+            </div>
+
+            <a
+                href="{{ url_for('history') }}"
+                class="view-all-link"
+            >
+                View All
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        {% if predictions %}
+
+        <div class="table-card">
+
+            <div class="table-responsive">
+
+                <table class="table prediction-table">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Year
+                        </th>
+
+                        <th>
+                            Fuel
+                        </th>
+
+                        <th>
+                            Transmission
+                        </th>
+
+                        <th>
+                            Kilometers
+                        </th>
+
+                        <th>
+                            Predicted Price
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for row in predictions[:5] %}
+
+                    <tr>
+
+                        <td>
+
+                            <span class="date-cell">
+
+                                <i class="bi bi-calendar3"></i>
+
+                                {{ row["created_at"] }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+                            {{ row["year"] }}
+                        </td>
+
+                        <td>
+
+                            <span class="fuel-badge">
+                                {{ row["fuel_type"] }}
+                            </span>
+
+                        </td>
+
+                        <td>
+                            {{ row["transmission"] }}
+                        </td>
+
+                        <td>
+                            {{ "{:,}".format(row["driven_kms"]|int) }} km
+                        </td>
+
+                        <td>
+
+                            <strong class="price-cell">
+
+                                ₹ {{ "%.2f"|format(row["predicted_price"]) }} L
+
+                            </strong>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <!-- Empty state -->
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+
+                <i class="bi bi-car-front"></i>
+
+            </div>
+
+            <h3>
+                No predictions yet
+            </h3>
+
+            <p>
+                Make your first car price prediction to see
+                your activity here.
+            </p>
+
+            <a
+                href="{{ url_for('predict') }}"
+                class="btn dashboard-predict-btn"
+            >
+                <i class="bi bi-plus-circle"></i>
+                Make First Prediction
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
